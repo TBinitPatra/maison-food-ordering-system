@@ -1,0 +1,24 @@
+# Maven build files
+**/target/
+
+# IntelliJ IDEA
+.idea/
+**/.idea/
+*.iml
+
+# VS Code
+.vscode/
+**/.vscode/
+
+# Local database files
+**/data/
+*.db
+*.mv.db
+*.trace.db
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
