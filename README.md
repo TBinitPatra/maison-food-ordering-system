@@ -52,7 +52,7 @@ food-ordering-separated/
 
 Make sure the following software is installed on your system:
 
-- **JDK 17 or later**
+- **JDK 25 (LTS)**
 - **Apache Maven 3.8 or later**
 - **Visual Studio Code**
 - **VS Code Live Server Extension** (by Ritwick Dey)
