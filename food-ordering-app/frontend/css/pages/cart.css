@@ -1,0 +1,8 @@
+/* Page-specific styles. Shared components and design tokens are in ../style.css. */
+.cart-layout {
+    width: 100%;
+}
+
+.qty-control {
+    white-space: nowrap;
+}

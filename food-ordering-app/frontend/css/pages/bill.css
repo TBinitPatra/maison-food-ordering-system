@@ -1,0 +1,10 @@
+/* Page-specific styles. Shared components and design tokens are in ../style.css. */
+.receipt {
+    max-width: 850px;
+    margin-inline: auto;
+}
+
+.receipt-total {
+    display: flex;
+    justify-content: space-between;
+}

@@ -1,0 +1,8 @@
+/* Page-specific styles. Shared components and design tokens are in ../style.css. */
+.menu-grid {
+    align-items: stretch;
+}
+
+.dish-card {
+    height: 100%;
+}

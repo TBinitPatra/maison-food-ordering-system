@@ -1,0 +1,10 @@
+/* Page-specific styles. Shared components and design tokens are in ../style.css. */
+.auth-card {
+    max-width: 520px;
+    margin-inline: auto;
+}
+
+.form label {
+    display: grid;
+    gap: 7px;
+}

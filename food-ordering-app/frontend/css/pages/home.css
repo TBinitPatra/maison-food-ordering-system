@@ -1,0 +1,8 @@
+/* Page-specific styles. Shared components and design tokens are in ../style.css. */
+.hero {
+    isolation: isolate;
+}
+
+.intro-section {
+    align-items: flex-end;
+}

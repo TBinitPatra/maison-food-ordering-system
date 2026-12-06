@@ -1,0 +1,16 @@
+/* Page-specific styles. Shared components and design tokens are in ../style.css. */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.admin-section {
+    min-width: 0;
+}
+
+@media (max-width: 620px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}

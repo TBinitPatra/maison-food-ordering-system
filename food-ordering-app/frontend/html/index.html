@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171b1a">
+    <title>Maison Dining | Maison Dining</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/pages/home.css">
+    <script type="module" src="../js/pages/home.js"></script>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">M</span><span>MAISON
+                    <i>DINING</i></span></a><button class="mobile-toggle" id="mobileToggle"
+                aria-label="Toggle menu">☰</button>
+            <nav id="mainNav"><a href="index.html">Home</a><a href="pages/menu.html">Menu</a><a href="pages/cart.html"
+                    class="cart-link">Cart <span id="cartCount">0</span></a><a href="pages/orders.html" data-auth-only
+                    hidden>My orders</a><a href="pages/admin.html" data-admin-only hidden>Admin</a><a
+                    href="pages/login.html" data-guest-only>Sign in</a><a class="nav-pill" href="pages/register.html"
+                    data-guest-only>Join
+                    us</a><button id="logoutBtn" class="nav-logout" hidden>Sign out</button></nav>
+        </div>
+    </header>
+    <div id="notice" class="notice" hidden></div>
+    <main id="app" class="container"></main>
+    <footer class="footer"><strong>MAISON <i>DINING</i></strong>
+        <p>Thoughtful food. A little everyday luxury.</p><small>© <span id="year"></span> Maison Dining</small>
+    </footer>
+</body>
+
+</html>
