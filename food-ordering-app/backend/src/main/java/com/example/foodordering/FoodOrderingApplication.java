@@ -1,17 +1,19 @@
 package com.example.foodordering;
 
-import com.example.foodordering.model.Product;
-import com.example.foodordering.model.User;
-import com.example.foodordering.repository.ProductRepository;
-import com.example.foodordering.repository.UserRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
+import com.example.foodordering.model.Product;
+import com.example.foodordering.model.User;
+import com.example.foodordering.repository.ProductRepository;
+import com.example.foodordering.repository.UserRepository;
+
 @SpringBootApplication
 public class FoodOrderingApplication {
+
     public static void main(String[] args) {
         SpringApplication.run(FoodOrderingApplication.class, args);
     }
