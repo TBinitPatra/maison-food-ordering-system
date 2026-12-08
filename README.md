@@ -1,254 +1,307 @@
-# Food Ordering System
 
-A full-stack Food Ordering System built with **HTML, CSS, JavaScript, and Spring Boot**. The application allows users to browse food items, manage their shopping cart, place orders, and generate order receipts. It also includes login functionality and administrative screens.
+# Maison Food Ordering System
 
-The project follows a **separated frontend and backend architecture**, where both applications run independently and communicate through REST APIs.
+A full-stack food ordering application built using Java, Spring Boot, HTML, CSS, and JavaScript. The application follows a separated frontend and backend architecture, with the frontend communicating with the backend through REST APIs.
 
-## Tech Stack
+## Table of Contents
 
-| Layer | Technologies |
+- [Overview](#overview)
+- [Features](#features)
+- [Technology Stack](#technology-stack)
+- [Application Architecture](#application-architecture)
+- [Project Structure](#project-structure)
+- [Prerequisites](#prerequisites)
+- [Getting Started](#getting-started)
+- [Running the Application](#running-the-application)
+- [Application Workflow](#application-workflow)
+- [Database Configuration](#database-configuration)
+- [Frontend and Backend Communication](#frontend-and-backend-communication)
+- [Troubleshooting](#troubleshooting)
+- [Future Improvements](#future-improvements)
+- [License](#license)
+
+---
+
+## Overview
+
+Maison Food Ordering System is a full-stack application designed to demonstrate a food ordering workflow.
+
+The frontend provides the user interface for browsing food items, managing a shopping cart, and placing orders. The backend is developed using Spring Boot and exposes REST APIs to process application requests and manage data persistence.
+
+The application uses Spring Data JPA and Hibernate for database interaction.
+
+## Features
+
+The existing project documentation describes the following functionality:
+
+- Browse available food items.
+- Add food items to the shopping cart.
+- Update item quantities.
+- Remove items from the cart.
+- Place food orders through checkout.
+- Process orders containing multiple items.
+- Display order details and receipts.
+- Login functionality and administrative screens.
+
+> Note: Retain only features that are implemented and working in the current source code.
+
+## Technology Stack
+
+| Component | Technology |
 |---|---|
+| Programming Language | Java 25 |
+| Backend Framework | Spring Boot 3.5.16 |
+| API Architecture | REST APIs |
+| ORM | Hibernate |
+| Persistence | Spring Data JPA |
+| Database | H2 (documented default) |
+| Additional Database Driver | MySQL Connector/J |
 | Frontend | HTML5, CSS3, JavaScript |
-| Backend | Java, Spring Boot |
-| API Communication | REST APIs |
-| Database | H2 Database (File-Based) |
-| ORM | Spring Data JPA, Hibernate |
-| Build Tool | Maven |
-| Development Environment | Visual Studio Code |
-| Frontend Server | VS Code Live Server |
+| Build Tool | Apache Maven |
+| IDE | IntelliJ IDEA / Visual Studio Code |
+
+## Application Architecture
+
+The application follows a separated frontend and backend architecture.
+
+```text
+              User
+                |
+                v
+          Frontend UI
+       (HTML, CSS, JavaScript)
+                |
+                v
+             REST API
+                |
+                v
+         Spring Boot Backend
+                |
+                v
+           Controller
+                |
+                v
+             Service
+                |
+                v
+           Repository
+                |
+                v
+        Spring Data JPA
+                |
+                v
+             Database
+```
+
+The diagram represents the intended layered architecture. Keep each layer only if it exists in the implemented backend.
 
 ## Project Structure
 
 ```text
-food-ordering-separated/
+maison-food-ordering-system/
 │
-├── frontend/
-│   ├── index.html
-│   ├── css/
-│   │   └── style.css
-│   ├── js/
-│   │   └── app.js
-│   └── images/
-│
-├── backend/
-│   ├── src/
-│   │   └── main/
-│   │       ├── java/
-│   │       │   └── com/example/foodordering/
-│   │       │       ├── controller/
-│   │       │       │   └── ApiController.java
-│   │       │       ├── config/
-│   │       │       │   └── WebConfig.java
-│   │       │       └── model/
-│   │       └── resources/
-│   │           └── application.properties
+├── food-ordering-app/
 │   │
-│   └── pom.xml
+│   ├── backend/
+│   │   ├── src/
+│   │   │   └── main/
+│   │   │       ├── java/
+│   │   │       │   └── com/example/foodordering/
+│   │   │       │
+│   │   │       └── resources/
+│   │   │           └── application.properties
+│   │   │
+│   │   └── pom.xml
+│   │
+│   └── frontend/
+│       ├── index.html
+│       ├── css/
+│       ├── js/
+│       └── images/
 │
+├── .gitignore
 └── README.md
 ```
 
+This is a high-level representation. Update individual directory names to match the actual repository.
+
 ## Prerequisites
 
-Make sure the following software is installed on your system:
+Make sure the following tools are installed:
 
-- **JDK 25 (LTS)**
-- **Apache Maven 3.8 or later**
-- **Visual Studio Code**
-- **VS Code Live Server Extension** (by Ritwick Dey)
-- A modern web browser (Chrome, Firefox, Edge, etc.)
+- JDK 25
+- Apache Maven 3.8+
+- Visual Studio Code or IntelliJ IDEA
+- Visual Studio Code Live Server extension
+- Modern web browser
 
-> **Note:** Node.js, npm, React, Vite, and Python are not required for this project.
+Verify Java and Maven installations:
+
+```bash
+java -version
+mvn -version
+```
 
 ## Getting Started
-
-Follow these steps to set up and run the application locally.
 
 ### 1. Clone the Repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/TBinitPatra/maison-food-ordering-system.git
 ```
 
-Navigate to the project directory:
+### 2. Navigate to the Project
 
 ```bash
-cd food-ordering-separated
+cd maison-food-ordering-system
 ```
 
-### 2. Open the Project in VS Code
+### 3. Open the Project
 
 ```bash
 code .
 ```
 
-Alternatively, open the project folder manually in Visual Studio Code.
+Alternatively, open the cloned directory directly in IntelliJ IDEA.
 
-## Running the Frontend
+## Running the Application
 
-The frontend uses plain HTML, CSS, and JavaScript. It runs independently using the VS Code Live Server extension.
+The frontend and backend run independently.
 
-**Steps:**
+### 1. Start the Backend
 
-1. Open `frontend/index.html` in VS Code.
-2. Install the Live Server extension if it is not already installed.
-3. Right-click inside `index.html`.
-4. Select **Open with Live Server**.
-5. The application will open in your default browser.
+Navigate to the backend directory:
 
-**Frontend URL:**
+```bash
+cd food-ordering-app/backend
+```
+
+Run the following Maven command:
+
+```bash
+mvn clean spring-boot:run
+```
+
+Once the application starts successfully, the backend will be available at:
 
 ```text
-http://localhost:5500
+http://localhost:8080
 ```
 
-The Live Server port is configured through `.vscode/settings.json`.
-
-### Frontend Components
-
-| File | Responsibility |
-|---|---|
-| `index.html` | Page structure and navigation |
-| `css/style.css` | Styling, layout, and responsive design |
-| `js/app.js` | Application logic and REST API integration |
-| `images/` | Images and other frontend assets |
-
-## Running the Backend
-
-The backend is developed using Spring Boot and runs independently from the frontend.
-
-**Steps:**
-
-1. Open a new terminal in VS Code.
-2. Navigate to the backend directory:
-
-```bash
-cd backend
-```
-
-3. Start the Spring Boot application:
-
-```bash
-mvn spring-boot:run
-```
-
-4. Wait until Spring Boot successfully starts.
-
-**Backend API Base URL:**
+Documented API base URL:
 
 ```text
 http://localhost:8080/api
 ```
 
-Keep the backend terminal running while using the application.
+### 2. Start the Frontend
 
-### Backend Components
+Open another terminal and navigate to:
 
-| Component | Responsibility |
-|---|---|
-| `ApiController.java` | Handles REST API requests, including multi-item checkout |
-| `WebConfig.java` | Configures CORS for frontend-backend communication |
-| `model/` | Contains JPA entity classes |
-| `application.properties` | Database and application configuration |
-
-## Application Workflow
-
-The application supports the following workflow:
-
-1. **Browse Menu:** View the available food items.
-2. **Add to Cart:** Add selected food items to the shopping cart.
-3. **Manage Cart:** Update item quantities or remove products.
-4. **Proceed to Billing:** Submit the complete cart for checkout.
-5. **Order Processing:** The backend creates a single order containing all selected items.
-6. **Generate Receipt:** Display the order details and combined total.
-7. **Order Management:** Access the available order and administrative screens.
-
-### Cart and Checkout Functionality
-
-- Users can add multiple products to the cart.
-- Adding a product does not immediately create an order.
-- Cart items and quantities can be modified before checkout.
-- A single checkout request creates one order containing all cart items.
-- The receipt displays individual item details and the combined order total.
-- The cart is maintained in browser memory and cleared only after successful order confirmation.
-
-## Database Configuration
-
-The application uses an **H2 file-based database** by default.
-
-Database configuration is maintained in:
-
-```text
-backend/src/main/resources/application.properties
+```bash
+cd food-ordering-app/frontend
 ```
 
-You can modify this configuration according to your database requirements.
+Using Visual Studio Code:
 
-## Frontend and Backend Communication
+1. Open `index.html`.
+2. Right-click the file.
+3. Select **Open with Live Server**.
+4. Open the URL provided by Live Server.
 
-The frontend communicates with the Spring Boot backend through REST APIs.
-
-| Application | URL |
-|---|---|
-| Frontend | `http://localhost:5500` |
-| Backend | `http://localhost:8080` |
-| API Base URL | `http://localhost:8080/api` |
-
-CORS is configured in `WebConfig.java` to allow requests from the Live Server origins:
-
-- `http://localhost:5500`
-- `http://127.0.0.1:5500`
-
-## Important Notes
-
-**Always use Live Server to run the frontend.**
-
-Avoid opening `index.html` directly by double-clicking it.
-
-Opening the file directly uses the `file://` protocol, which can cause browser restrictions involving API requests and session cookies.
-
-For proper frontend-backend communication, use:
+Default frontend URL:
 
 ```text
 http://localhost:5500
 ```
 
-Also, use the same hostname consistently (`localhost`) to avoid session and cookie-related issues.
+Keep both frontend and backend running while using the application.
+
+## Application Workflow
+
+The documented food ordering workflow:
+
+1. **Browse Menu:** View available food items.
+2. **Add to Cart:** Select food items and add them to the cart.
+3. **Manage Cart:** Update quantities or remove items.
+4. **Checkout:** Submit the selected items.
+5. **Order Processing:** Backend processes the order.
+6. **Order Receipt:** Display order information and total amount.
+
+The existing documentation describes the cart as being maintained in browser memory and cleared after successful order confirmation.
+
+## Database Configuration
+
+The project documentation describes H2 as the default file-based database.
+
+Database configuration is maintained in:
+
+```text
+food-ordering-app/backend/src/main/resources/application.properties
+```
+
+The backend also includes the MySQL Connector/J dependency.
+
+**Important:** Having the MySQL dependency in `pom.xml` does not mean MySQL is the active database. The active database depends on the datasource configuration in `application.properties`.
+
+Check the following properties before changing the database:
+
+- Datasource URL
+- Database driver
+- Database username
+- Database password
+
+## Frontend and Backend Communication
+
+The frontend communicates with the Spring Boot backend using REST APIs.
+
+| Component | URL |
+|---|---|
+| Frontend | http://localhost:5500 |
+| Backend | http://localhost:8080 |
+| API Base URL | http://localhost:8080/api |
+
+Cross-Origin Resource Sharing (CORS) is configured in `WebConfig.java`.
+
+The existing documentation lists these allowed origins:
+
+```text
+http://localhost:5500
+http://127.0.0.1:5500
+```
+
+If the frontend runs on another port, update the backend CORS configuration accordingly.
 
 ## Troubleshooting
 
-| Problem | Possible Solution |
+| Problem | Solution |
 |---|---|
-| Backend unavailable | Ensure Spring Boot is running on port `8080`. |
-| CORS error | Verify that Live Server is running on port `5500` and that the origin is allowed in `WebConfig.java`. |
-| Login or session issues | Use the Live Server URL instead of the `file://` URL. |
-| Maven command not found | Install Maven and configure its PATH environment variable. |
-| Database issues | Verify the database configuration in `application.properties`. |
-| Frontend not loading | Check the Live Server extension and browser console for errors. |
+| Java command not recognized | Configure JDK 25 and JAVA_HOME. |
+| Maven command not recognized | Install Maven and configure its PATH. |
+| Backend fails to start | Check application logs, Java version, and database configuration. |
+| Frontend cannot communicate with backend | Check backend availability and CORS configuration. |
+| Database connection error | Verify datasource properties. |
+| Frontend does not load correctly | Verify the Live Server URL and browser console. |
 
-## Running Both Applications
+**Important:** Always run the frontend through Live Server instead of directly opening the HTML file using the `file://` protocol.
 
-You must run the frontend and backend simultaneously.
+## Future Improvements
 
-| Application | Command / Action | Port |
-|---|---|---|
-| Frontend | Open with Live Server | `5500` |
-| Backend | `mvn spring-boot:run` | `8080` |
+Potential enhancements:
 
-Keep both development servers running while using the application.
+- Document REST APIs with request and response examples.
+- Add database entity relationship diagrams.
+- Add automated backend testing.
+- Add frontend integration testing.
+- Add application screenshots.
+- Provide deployment instructions.
 
-## Verification Status
-
-- JavaScript syntax checked.
-- Maven build not verified in the packaging environment.
-- Full browser and backend integration testing not performed in the packaging environment.
-
-Run the application locally and verify the complete workflow, including login, menu loading, cart management, checkout, and order receipt generation.
+These are potential improvements, not claims about existing functionality.
 
 ## License
 
-This project is developed for educational and learning purposes.
+No explicit open-source license is specified in this README. Add a LICENSE file if you intend to grant others permission to use, modify, and distribute the project.
 
 ---
 
-**Developed using Java, Spring Boot, HTML, CSS, and JavaScript.**
+**Developed using Java 25, Spring Boot, HTML, CSS, and JavaScript.**
