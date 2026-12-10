@@ -30,6 +30,9 @@ import com.example.foodordering.repository.UserRepository;
 
 import jakarta.servlet.http.HttpSession;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+
 @RestController
 @RequestMapping("/api")
 public class ApiController {
@@ -279,6 +282,23 @@ public class ApiController {
         p.setType(String.valueOf(body.getOrDefault("type", "")).trim());
         p.setDescription(String.valueOf(body.getOrDefault("description", "")));
         p.setCost(Double.parseDouble(String.valueOf(body.getOrDefault("cost", "0"))));
+        if (p.getName() == null || p.getName().isBlank()) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "Product name is required"
+            );
+        }
+
+        if (p.getType() == null || p.getType().isBlank()) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "Product category is required"
+            );
+        }
+
+        if (!Double.isFinite(p.getCost()) || p.getCost() < 1) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "Price must be at least 1"
+            );
+        }
     }
 
     @DeleteMapping("/admin/products/{id}")
